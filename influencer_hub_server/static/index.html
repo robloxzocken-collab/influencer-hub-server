@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Influencer Hub Server</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Influencer Hub</p>
+      <h1>Server dashboard</h1>
+    </div>
+    <span id="health" class="status">Checking...</span>
+  </header>
+  <main>
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <h2>Sources</h2>
+          <p>Add TikTok, Instagram, or X links. New sources are scanned automatically.</p>
+        </div>
+        <button id="scan-now" type="button">Scan now</button>
+      </div>
+      <form id="source-form" class="grid">
+        <label>Name
+          <input id="source-name" required maxlength="200" placeholder="Creator name">
+        </label>
+        <label>Platform
+          <select id="source-platform">
+            <option value="tiktok">TikTok</option>
+            <option value="instagram">Instagram</option>
+            <option value="x">X</option>
+          </select>
+        </label>
+        <label class="wide">URL
+          <input id="source-url" type="url" required placeholder="https://...">
+        </label>
+        <button type="submit">Add source</button>
+      </form>
+      <p id="message" class="message" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Platform</th><th>URL</th><th>Last scan</th><th>Status</th></tr></thead>
+          <tbody id="sources-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <h2>Downloaded media</h2>
+          <p id="media-count">No media downloaded yet.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Source</th><th>File</th><th>SHA-256</th><th>Added</th></tr></thead>
+          <tbody id="media-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Settings</h2>
+      <p>Changes are saved to <code>data/settings.json</code> and are available to the Android app.</p>
+      <form id="settings-form" class="grid">
+        <label class="checkbox"><input id="setting-downloads" type="checkbox"> Downloads enabled</label>
+        <label>Scan interval (hours)
+          <input id="setting-interval" type="number" min="1" max="8760" required>
+        </label>
+        <label>Request timeout (seconds)
+          <input id="setting-timeout" type="number" min="5" max="300" required>
+        </label>
+        <label>Delay between requests (seconds)
+          <input id="setting-delay" type="number" min="0" max="60" step="0.1" required>
+        </label>
+        <label>Maximum file size (MB)
+          <input id="setting-size" type="number" min="1" max="5000" required>
+        </label>
+        <label class="wide">Outbound proxy URL
+          <input id="setting-proxy" type="text" placeholder="Leave unchanged when hidden">
+        </label>
+        <button type="submit">Save settings</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <h2>Activity</h2>
+          <p>Recent imports, skips, duplicates, and errors.</p>
+        </div>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Level</th><th>Message</th><th>Time</th></tr></thead>
+          <tbody id="activity-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Android API token</h2>
+      <p>If <code>INFLUENCE_HUB_API_TOKEN</code> is set on the server, enter the same token here and in the app.</p>
+      <form id="token-form" class="inline-form">
+        <input id="api-token" type="password" autocomplete="off" placeholder="API token">
+        <button type="submit">Save token</button>
+      </form>
+    </section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
